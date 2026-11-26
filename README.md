@@ -39,6 +39,11 @@ COPY --from=build /app/target/*.jar app.jar
 
 CMD ["java", "-cp", "app.jar", "com.example.App"]
 
+clone java project in local folder and create dockerfile and open terminal in that folder and do:
+docker build -t studentapp .
+docker images
+docker run --name studentapp-container studentapp
+
 StudentWeb/Dockerfile
 
 FROM maven:3.9.9-eclipse-temurin-17 AS build
@@ -50,6 +55,13 @@ COPY src ./src
 RUN mvn clean package
 
 FROM tomcat:9.0-jdk17-temurin
+clone java project in local folder and create dockerfile and open terminal in that folder and do:
+docker build -t studentweb .
+docker images
+docker run -d --name studentweb-container -p 8085:8080 studentweb
+Open your browser:
+
+http://localhost:8085
 
 COPY --from=build /app/target/StudentWeb.war /usr/local/tomcat/webapps/ROOT.war
 
