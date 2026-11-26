@@ -24,14 +24,20 @@ pipeline {
 }
 
 StudentApp/Dockerfile
+
 FROM maven:3.9.9-eclipse-temurin-17 AS build
 WORKDIR /app
+
 COPY pom.xml .
 COPY src ./src
+
 RUN mvn clean package
+
 FROM eclipse-temurin:17-jre
 WORKDIR /app
+
 COPY --from=build /app/target/*.jar app.jar
+
 CMD ["java", "-cp", "app.jar", "com.example.App"]
 
 clone java project in local folder and create dockerfile and open terminal in that folder and do:
@@ -43,12 +49,18 @@ StudentWeb/Dockerfile
 
 FROM maven:3.9.9-eclipse-temurin-17 AS build
 WORKDIR /app
+
 COPY pom.xml .
 COPY src ./src
+
 RUN mvn clean package
+
 FROM tomcat:9.0-jdk17-temurin
+
 COPY --from=build /app/target/StudentWeb.war /usr/local/tomcat/webapps/ROOT.war
+
 EXPOSE 8080
+
 
 clone java project in local folder and create dockerfile and open terminal in that folder and do:
 docker build -t studentweb .
