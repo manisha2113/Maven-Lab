@@ -69,3 +69,48 @@ docker run -d --name studentweb-container -p 8085:8080 studentweb
 Open your browser:
 http://localhost:8085
 
+dockerhub
+Part 3 — Push both images to Docker Hub
+Step 1: Create Docker Hub repositories
+Go to Docker Hub and log in.
+
+Create two repositories:
+- studentapp
+- studentweb
+Choose visibility Public.
+Step 2: Login from your terminal
+docker login
+Step 3: Tag the images
+Replace YOUR_DOCKERHUB_USERNAME with your actual Docker Hub username.
+docker tag studentapp YOUR_DOCKERHUB_USERNAME/studentapp:latest
+docker tag studentweb YOUR_DOCKERHUB_USERNAME/studentweb:latest
+Step 4: Push the images
+Push the Java application:
+docker push YOUR_DOCKERHUB_USERNAME/studentapp:latest
+
+Push the web application:
+docker push YOUR_DOCKERHUB_USERNAME/studentweb:latest
+Part 4 — Verify from Docker Hub
+Go to your Docker Hub profile → Repositories.
+You should see both images:
+studentapp
+studentweb
+
+Part 5 — Test by pulling the images
+To prove your pushed images are available, remove your local images (only after your push succeeds):
+docker rmi YOUR_DOCKERHUB_USERNAME/studentapp:latest
+docker rmi YOUR_DOCKERHUB_USERNAME/studentweb:latest
+
+Pull them again from Docker Hub:
+docker pull YOUR_DOCKERHUB_USERNAME/studentapp:latest
+docker pull YOUR_DOCKERHUB_USERNAME/studentweb:latest
+
+Run the Java app:
+docker run --rm YOUR_DOCKERHUB_USERNAME/studentapp:latest
+
+Run the web app:
+docker run -d --name webtest -p 8085:8080 YOUR_DOCKERHUB_USERNAME/studentweb:latest
+
+Open:
+
+http://localhost:8085
