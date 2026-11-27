@@ -114,3 +114,38 @@ docker run -d --name webtest -p 8085:8080 YOUR_DOCKERHUB_USERNAME/studentweb:lat
 Open:
 
 http://localhost:8085
+
+calci:
+const a = 10;
+const operator = "+";
+const b = 20;
+
+let result;
+
+switch (operator) {
+  case "+":
+    result = a + b;
+    break;
+  case "-":
+    result = a - b;
+    break;
+  case "*":
+    result = a * b;
+    break;
+  case "/":
+    result = b !== 0 ? a / b : "Cannot divide by zero";
+    break;
+  default:
+    result = "Invalid operator";
+}
+
+console.log("Result:", result);
+
+docker:
+FROM node:22-alpine
+
+WORKDIR /app
+
+COPY cal.js .
+
+CMD ["node", "cal.js"]
