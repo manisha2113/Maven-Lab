@@ -149,3 +149,30 @@ WORKDIR /app
 COPY cal.js .
 
 CMD ["node", "cal.js"]
+
+# 1. Build local image
+docker build -t calci .
+
+# 2. Verify local image
+docker images
+
+# 3. Run local image
+docker run calci
+
+# 4. Login to Docker Hub
+docker login
+
+# 5. Tag image
+docker tag calci:latest yourusername/calci:v1
+
+# 6. Verify tagged image
+docker images
+
+# 7. Push image
+docker push yourusername/calci:v1
+
+# 8. Pull image
+docker pull yourusername/calci:v1
+
+# 9. Run pulled image
+docker run yourusername/calci:v1
